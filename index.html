@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 Home Oracle – A Real Estate Chatbot Powered by Discrete Mathematics</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load MathJax for beautiful LaTeX rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* GitHub Dark Theme Background */
+            color: #c9d1d9;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+        .section-card {
+            background-color: #161b22; /* Slightly Lighter Card Background */
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #30363d;
+            transition: transform 0.3s ease-in-out;
+        }
+        .section-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            border-bottom: 3px solid #00E676; /* Bright Green Accent */
+            padding-bottom: 0.75rem;
+            margin-bottom: 2rem;
+            color: #ffffff;
+        }
+        h3 {
+             color: #00E676;
+             margin-top: 1.5rem;
+             margin-bottom: 1rem;
+             font-weight: 700;
+        }
+        .math-box {
+            background-color: #00E6761a;
+            border-left: 5px solid #00E676;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            overflow-x: auto;
+        }
+        .interactive-panel {
+            background-color: #243447;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border: 1px solid #30363d;
+        }
+        /* Style MathJax rendering */
+        .MathJax {
+            color: #fff !important;
+        }
+        .truth-table th, .truth-table td {
+            padding: 8px 12px;
+            border: 1px solid #30363d;
+            text-align: center;
+        }
+        .truth-table th {
+            background-color: #243447;
+            color: #ffffff;
+        }
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-[#161b22] border-b border-[#30363d] shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-[#00E676]">🏠 Home Oracle</h1>
+            <nav class="hidden md:flex space-x-4">
+                <a href="#intro" class="text-gray-300 hover:text-[#00E676] px-3 py-2 rounded-md text-sm font-medium transition duration-200">Introduction</a>
+                <a href="#methodology" class="text-gray-300 hover:text-[#00E676] px-3 py-2 rounded-md text-sm font-medium transition duration-200">Methodology</a>
+                <a href="#diagram" class="text-gray-300 hover:text-[#00E676] px-3 py-2 rounded-md text-sm font-medium transition duration-200">Workflow</a>
+                <a href="#results" class="text-gray-300 hover:text-[#00E676] px-3 py-2 rounded-md text-sm font-medium transition duration-200">Output</a>
+                <a href="#future" class="text-gray-300 hover:text-[#00E676] px-3 py-2 rounded-md text-sm font-medium transition duration-200">Future Scope</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 1. Introduction & Motivation -->
+        <section id="intro" class="section-card">
+            <h2 class="text-4xl font-extrabold">1. Introduction & Motivation</h2>
+            <p class="text-gray-300 mb-4">
+                The problem of house hunting is often characterized by confusion, subjective results, and opaque price discovery. Existing real estate platforms rely on rigid keyword matching, frequently leading to poor recommendations or zero matches.
+            </p>
+            <p class="text-gray-300 mb-4">
+                <strong class="text-[#00E676]">Home Oracle</strong> solves this by integrating a responsive chatbot interface with a core engine powered entirely by **Discrete Mathematics**. This provides smart, transparent, and explainable property recommendations.
+            </p>
+            <p class="text-gray-300 italic">
+                <strong class="text-white">Analogy:</strong> Just like a teacher uses specific, weighted criteria (attendance $\land$ test scores) to select the best students for a competition, Home Oracle uses mathematical rules (Logic, Relations, Graphs) to filter the best houses for a buyer.
+            </p>
+            <div class="flex justify-center items-center mt-6 p-4 bg-gray-800 rounded-lg text-lg font-mono">
+                <span class="text-white">User Input</span>
+                <span class="text-[#00E676] mx-4">&rarr;</span>
+                <span class="text-white">Chatbot</span>
+                <span class="text-[#00E676] mx-4">&rarr;</span>
+                <span class="text-white">Math Filter</span>
+                <span class="text-[#00E676] mx-4">&rarr;</span>
+                <span class="text-white">Output Houses</span>
+            </div>
+        </section>
+
+        <!-- 2. Problem Statement & Objectives -->
+        <section id="objectives" class="section-card">
+            <h2 class="text-4xl font-extrabold">2. Problem Statement & Objectives</h2>
+            <p class="text-gray-300 mb-4 text-lg">
+                <strong class="text-white">Problem Statement:</strong> Given a sparse, multi-attribute dataset of real estate listings, how can we efficiently recommend the most relevant matches and provide a contextually accurate price estimate based purely on discrete mathematical models?
+            </p>
+            
+            <h3 class="text-xl">Project Objectives</h3>
+            <ul class="list-disc list-inside space-y-3 text-gray-300 ml-4">
+                <li><strong class="text-white">Filter Houses:</strong> Use **Mathematical Logic** to filter houses, providing both strict ($\land$) and relaxed ($\sum \ge k$) match capabilities.</li>
+                <li><strong class="text-white">Group & Rank:</strong> Employ **Relations & Lattices** to group houses by area and rank them internally based on strict user priority.</li>
+                <li><strong class="text-white">Similarity Network:</strong> Apply **Graph Theory** to model the similarity between the user's criteria and candidate houses.</li>
+                <li><strong class="text-white">Price Estimation:</strong> Calculate price using **Weighted Averages** derived from graph proximity.</li>
+            </ul>
+        </section>
+        
+        <!-- 3. Core Methodology (Mathematical Concepts in Depth) -->
+        <section id="methodology" class="section-card">
+            <h2 class="text-4xl font-extrabold">3. Core Methodology: Mathematical Concepts in Depth</h2>
+            <p class="text-lg font-semibold text-[#00E676] mb-6">The core engine is divided into four sequential stages, each mapped to a specific concept in Discrete Mathematics.</p>
+
+            <!-- Stage 1: Logic & Filtering -->
+            <div class="mb-10">
+                <h3 class="text-2xl font-bold text-white">Stage 1: Filtering with Mathematical Logic</h3>
+                <p class="text-gray-400 mt-2 mb-3">
+                    <strong class="text-white">Basics:</strong> A **proposition** is a simple declarative statement that is either True or False. Logical connectives like AND ($\land$) and OR ($\lor$) combine propositions.
+                </p>
+                
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Implementation: Predicates and Connectives</h4>
+                <p class="text-gray-400 mb-3">
+                    Each user preference translates into a **Predicate** $P_i(h)$, applied to a house $h$.
+                    For example: $P_1(h) = (\text{h.Area} = \text{'Anand City'})$
+                </p>
+                <div class="math-box text-sm">
+                    <p class="font-mono mb-2"><strong>Strict Match Rule:</strong> $P_1 \land P_2 \land P_3 \land P_4 \land P_5$ (All conditions must be True).</p>
+                    <p class="font-mono"><strong>Relaxed Match Rule (k-of-n):</strong> $\sum_{i=1}^{n} [\text{P}_i(h) \text{ true}?] \ge k$ (At least $k$ conditions must be True).</p>
+                </div>
+                
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Analogy: Truth Table for AND ($\land$)</h4>
+                <div class="flex justify-center">
+                    <table class="truth-table w-auto">
+                        <thead>
+                            <tr>
+                                <th>$P_{\text{Area}}$ (Area Match)</th>
+                                <th>$P_{\text{BHK}}$ (BHK Match)</th>
+                                <th>$P_{\text{Area}} \land P_{\text{BHK}}$ (Result)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>True</td><td>True</td><td class="bg-green-700/50">True (Exact Match)</td></tr>
+                            <tr><td>True</td><td>False</td><td class="bg-red-700/50">False</td></tr>
+                            <tr><td>False</td><td>True</td><td class="bg-red-700/50">False</td></tr>
+                            <tr><td>False</td><td>False</td><td class="bg-red-700/50">False</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm text-gray-500 mt-2 text-center">
+                    If the strict AND fails, the system automatically transitions to the $k$-of-$n$ (relaxed) logic.
+                </p>
+                
+                <!-- FIX: Added missing interactive panel for K-of-N logic -->
+                <div class="interactive-panel">
+                    <h4 class="text-lg font-semibold mb-2 text-white">Interactive Demo: k-of-n Logic</h4>
+                    <p class="text-sm text-gray-400 mb-3">
+                        Test the relaxed filtering where 3 criteria out of 5 are met. Adjust the threshold $k$:
+                    </p>
+                    <div class="mt-4">
+                        <label for="k-value" class="block text-sm font-medium text-gray-300">Required Threshold ($k$):</label>
+                        <input type="range" id="k-value" min="1" max="5" value="3" oninput="updateKofN()" class="w-full h-2 bg-[#00E676] rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1"><span>k=1</span><span>k=<span id="k-display">3</span></span><span>k=5</span></div>
+                    </div>
+                    <div id="logic-result" class="mt-4 p-3 rounded-lg text-center font-bold text-lg">
+                        Total Match Count: 3 out of 5. Result: The house is INCLUDED.
+                    </div>
+                </div>
+                <!-- End of FIX -->
+
+            </div>
+
+            <!-- Stage 2: Grouping & Ranking -->
+            <div class="mb-10">
+                <h3 class="text-2xl font-bold text-white">Stage 2: Grouping & Ranking (Relations & Lattices)</h3>
+                <p class="text-gray-400 mt-2 mb-3">
+                    <strong class="text-white">Basics:</strong> A **Relation** links two objects. An **Equivalence Relation** (reflexive, symmetric, transitive) groups objects into disjoint sets called equivalence classes. A **Partial Ordering** (reflexive, antisymmetric, transitive) ranks objects where some pairs may be incomparable.
+                </p>
+
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Implementation: Equivalence & Partial Order</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-400 ml-4">
+                    <li><strong class="text-white">Grouping (Equivalence):</strong> The relation $R = \{ (h_i, h_j) \mid h_i.\text{Area} = h_j.\text{Area} \}$ is an equivalence relation. This creates **equivalence classes** (groups of houses in the same area).</li>
+                    <li><strong class="text-white">Ranking (Partial Order):</strong> Houses are ranked inside their group using a **Lexicographic Sort (Tuple Sort)**, which enforces a partial order based on user-defined priority:</li>
+                </ul>
+                <div class="math-box">
+                    $\text{Priority Order: Area Match} \gg \text{BHK Closeness} \gg \text{Property Type} \gg \dots$
+                </div>
+                
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Example Ranking</h4>
+                <p class="text-gray-400">
+                    Assume criteria: 3 BHK, Duplex.
+                </p>
+                <table class="truth-table w-full mt-2">
+                    <thead>
+                        <tr>
+                            <th>House</th>
+                            <th>BHK Match Score</th>
+                            <th>Type Match Score</th>
+                            <th>Tuple Key (Simplified)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>A</td><td>0 (Exact Match)</td><td>0 (Exact Match)</td><td class="bg-green-700/50 text-white">(0, 0, ...) $\leftarrow$ Highest Rank</td></tr>
+                        <tr><td>B</td><td>1 (1 BHK difference)</td><td>0 (Exact Match)</td><td class="bg-yellow-700/50 text-white">(1, 0, ...)</td></tr>
+                        <tr><td>C</td><td>0 (Exact Match)</td><td>1 (Type Mismatch)</td><td class="bg-yellow-700/50 text-white">(0, 1, ...)</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-gray-400 mt-3 italic text-sm">
+                    In a lexicographic sort, A ranks highest. C ranks higher than B because a BHK mismatch (score 1) is a lower priority than a type mismatch (score 1), as determined by the tuple structure.
+                </p>
+            </div>
+
+            <!-- Stage 3: Graph Theory for Similarity -->
+            <div class="mb-10">
+                <h3 class="text-2xl font-bold text-white">Stage 3: Graph Theory for Similarity</h3>
+                <p class="text-gray-400 mt-2 mb-3">
+                    <strong class="text-white">Basics:</strong> A **Graph** $G=(V, E)$ consists of **Nodes** (or Vertices, $V$) and **Edges** ($E$). We use a **Weighted Undirected Graph** where the edge weights capture the strength of similarity.
+                </p>
+                
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Implementation: Similarity Weight $w(h,U)$</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-400 ml-4">
+                    <li><strong class="text-white">Node:</strong> Each house $h$ in the dataset is a node.</li>
+                    <li><strong class="text-white">Edge/Weight:</strong> The weight $w(h,U)$ between a house $h$ and the user's criteria $U$ is a composite score combining all attributes.</li>
+                </ul>
+                <div class="math-box">
+                    $$w(h,U) = \alpha_{\text{area}} I_{\text{area}} + \alpha_{\text{bhk}} s_{\text{bhk}} + \alpha_{\text{type}} I_{\text{type}} + \alpha_{\text{fac}} \cdot \frac{|F_h \cap F_U|}{|F_h \cup F_U|}$$
+                    <p class="text-sm font-mono mt-2">Where $\alpha$ are tuning weights (s.t. $\sum \alpha = 1$). $\text{Jaccard}(F_h, F_U)$ measures facility overlap.</p>
+                </div>
+
+                <div class="interactive-panel">
+                    <h4 class="text-lg font-semibold mb-2 text-white">Interactive Demo: Similarity Weight Calculation</h4>
+                    <p class="text-sm text-gray-400 mb-3">
+                        The score $w(h,U)$ determines influence in pricing and ranking. **$\alpha$ values** (weights) sum to 1.
+                    </p>
+                    <div class="text-xs font-mono text-gray-500 mb-3">
+                        Target Criteria U: Area=A, BHK=3, Type=Duplex, Furnishing=Semi, Facilities={Gym, Pool}.
+                    </div>
+                    <div id="similarity-results-container">
+                        <p class="text-center py-4 text-gray-500">Calculating...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 4: Price Estimation -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-white">Stage 4: Price Estimation (Weighted Averages)</h3>
+                <p class="text-gray-400 mt-2 mb-3">
+                    <strong class="text-white">Basics:</strong> A simple average gives equal importance to all data points. A **Weighted Average** gives higher importance to values that are more relevant or closer to the target.
+                </p>
+                
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Implementation: Weighted Price Formula</h4>
+                <p class="text-gray-400 mb-3">
+                    The similarity score $w_i$ (from Stage 3) is directly used as the weight for that house's price $P_i$. This ensures the most similar houses dictate the final estimated value.
+                </p>
+                <div class="math-box">
+                    $$P_{\text{est}} = \frac{\sum (w_i \times P_i)}{\sum w_i}$$
+                </div>
+                
+                <h4 class="text-lg font-semibold text-[#00E676] mt-4 mb-2">Example Calculation</h4>
+                <table class="truth-table w-full mt-2">
+                    <thead>
+                        <tr><th>House</th><th>Price $P_i$ (Lakhs)</th><th>Weight $w_i$</th><th>$w_i \times P_i$</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>H1</td><td>90</td><td>3.0</td><td>270</td></tr>
+                        <tr><td>H2</td><td>95</td><td>2.0</td><td>190</td></tr>
+                        <tr><td>H3</td><td>100</td><td>1.0</td><td>100</td></tr>
+                        <tr><td>Totals</td><td>-</td><td class="font-bold">6.0 ($\sum w_i$)</td><td class="font-bold">560 ($\sum w_i P_i$)</td></tr>
+                    </tbody>
+                </table>
+                <p class="text-gray-400 mt-3">
+                    In this example, $P_{\text{est}} = 560 / 6.0 \approx 93.33 \text{ Lakhs}$.
+                </p>
+                
+                <div class="interactive-panel flex flex-col justify-center items-center mt-4">
+                    <p class="text-2xl text-white font-semibold mb-2">Estimated Price (Numeric Example):</p>
+                    <p class="text-5xl font-extrabold text-[#00E676] animate-pulse">
+                        ₹93.33 <span class="text-xl text-white">Lakhs</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Workflow Diagram -->
+        <section id="diagram" class="section-card">
+            <h2 class="text-4xl font-extrabold">4. Project Workflow Diagram</h2>
+            <p class="text-gray-400 mb-8">This flowchart maps the four mathematical stages into the sequential processing pipeline of the Home Oracle engine.</p>
+
+            <!-- SVG Flowchart -->
+            <div class="flex justify-center">
+                <svg viewBox="0 0 1000 600" class="w-full h-auto max-w-4xl" xmlns="http://www.w3.org/2000/svg">
+                    <style>
+                        .step { fill: #243447; stroke: #30363d; stroke-width: 2; transition: fill 0.3s; }
+                        .step:hover { fill: #1f364e; }
+                        .text { font-family: 'Inter', sans-serif; font-size: 28px; fill: #ffffff; pointer-events: none; }
+                        .arrow { stroke: #00E676; stroke-width: 4; fill: none; marker-end: url(#arrowhead); }
+                        .math-text { font-size: 20px; fill: #00E676; }
+                    </style>
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#00E676" />
+                        </marker>
+                    </defs>
+
+                    <!-- Nodes -->
+                    <rect class="step" x="50" y="50" width="200" height="100" rx="10" ry="10" />
+                    <text class="text" x="150" y="105" text-anchor="middle">User Input</text>
+
+                    <rect class="step" x="400" y="50" width="200" height="100" rx="10" ry="10" />
+                    <text class="text" x="500" y="105" text-anchor="middle">Logic Filtering</text>
+
+                    <rect class="step" x="750" y="50" width="200" height="100" rx="10" ry="10" />
+                    <text class="text" x="850" y="105" text-anchor="middle">Group & Rank</text>
+
+                    <rect class="step" x="225" y="275" width="220" height="100" rx="10" ry="10" />
+                    <text class="text" x="335" y="330" text-anchor="middle">Graph Similarity</text>
+
+                    <rect class="step" x="550" y="275" width="220" height="100" rx="10" ry="10" />
+                    <text class="text" x="660" y="330" text-anchor="middle">Price Estimation</text>
+                    
+                    <rect class="step" x="400" y="500" width="200" height="100" rx="10" ry="10" />
+                    <text class="text" x="500" y="555" text-anchor="middle">Recommendations</text>
+
+                    <!-- Arrows and Labels -->
+                    <path class="arrow" d="M250 100 H400" />
+                    <text class="math-text" x="320" y="80" text-anchor="middle">($P_i, \land$)</text>
+
+                    <path class="arrow" d="M600 100 H750" />
+                    <text class="math-text" x="675" y="80" text-anchor="middle">($\text{Relation, Tuple}$)</text>
+                    
+                    <path class="arrow" d="M850 150 V275 H770" />
+                    <text class="math-text" x="870" y="230" text-anchor="middle">($k$-NN)</text>
+
+                    <path class="arrow" d="M445 330 H550" />
+                    <text class="math-text" x="500" y="310" text-anchor="middle">($w(h,U)$)</text>
+
+                    <path class="arrow" d="M660 375 V500" />
+                    <text class="math-text" x="700" y="440" text-anchor="middle">($P_{\text{est}}$)</text>
+
+                    <path class="arrow" d="M500 375 V500" />
+                    <path class="arrow" d="M335 375 V500 L400 500" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- 5. Results & Output -->
+        <section id="results" class="section-card">
+            <h2 class="text-4xl font-extrabold">5. Results & Output (The Chatbot View)</h2>
+            <p class="text-gray-400 mb-6">The system delivers a personalized, ranked list of houses along with the mathematically derived price estimate, providing maximum transparency.</p>
+
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 mb-6">
+                <p class="text-lg font-mono text-gray-300">
+                    <strong class="text-[#00E676]">&lt;User&gt;</strong>: Looking for 3 BHK in Anand City, preferably Furnished with a Gym.
+                </p>
+                <p class="text-lg font-mono text-gray-300 mt-3">
+                    <strong class="text-white">&lt;HomeOracle&gt;</strong>: I've found 4 highly relevant properties. Based on our weighted similarity model, the estimated price for your requirements is <strong class="text-[#00E676]">~₹93.33 Lakhs</strong>.
+                </p>
+            </div>
+
+            <h3 class="text-xl">Top Recommendations Table</h3>
+            <table class="truth-table w-full mt-2">
+                <thead>
+                    <tr>
+                        <th>House</th>
+                        <th>Type</th>
+                        <th>Furnishing</th>
+                        <th>Facilities Match</th>
+                        <th>Price Est.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="bg-gray-800/50">
+                        <td class="font-bold text-[#00E676]">H1 (Rank 1)</td>
+                        <td>3 BHK Duplex</td>
+                        <td>Semi-Furnished</td>
+                        <td>Gym + Pool (High Sim.)</td>
+                        <td>$\sim$₹93.3L</td>
+                    </tr>
+                    <tr>
+                        <td>H2 (Rank 2)</td>
+                        <td>3 BHK Flat</td>
+                        <td>Furnished</td>
+                        <td>Gym + Parking (Medium Sim.)</td>
+                        <td>$\sim$₹95.0L</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. Applications & Real-World Link -->
+        <section id="applications" class="section-card">
+            <h2 class="text-4xl font-extrabold">6. Applications & Real-World Link</h2>
+            <p class="text-gray-400 mb-4">
+                The Home Oracle model offers immediate, practical value by replacing subjective intuition with objective, mathematical models:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                <li><strong class="text-white">Buyer Empowerment:</strong> Buyers find highly relevant, affordable matches by prioritizing features correctly, reducing search time and fatigue.</li>
+                <li><strong class="white">Seller Advantage:</strong> Sellers gain confidence in their listing prices, as the estimates are based on a mathematically robust and explainable graph proximity model.</li>
+                <li><strong class="white">Portal Integration:</strong> The core logic is scalable and can be integrated into large real estate portals (e.g., 99acres, MagicBricks) as a "Smart Match" or "Price Oracle" feature.</li>
+            </ul>
+        </section>
+
+        <!-- 7. Future Scope -->
+        <section id="future" class="section-card">
+            <h2 class="text-4xl font-extrabold">7. Future Scope</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                <li><strong class="text-white">Machine Learning Integration:</strong> Transition from fixed $\alpha$ weights to **learned weights** using advanced regression models to minimize MAE (Mean Absolute Error).</li>
+                <li><strong class="text-white">Location Intelligence:</strong> Integrate Google Maps API to refine the area similarity metric and visualize property clusters in real-time.</li>
+                <li><strong class="text-white">Model Expansion:</strong> Extend the predicate and graph model to handle criteria for other markets, such as commercial properties (offices, shops).</li>
+                <li><strong class="text-white">Real-time Data:</strong> Implement a system for real-time property updates and availability checks.</li>
+            </ul>
+        </section>
+
+        <!-- 8. References -->
+        <section id="references" class="section-card">
+            <h2 class="text-4xl font-extrabold">8. References</h2>
+            <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4 text-sm">
+                <li>Rosen, K. H. (2019). *Discrete Mathematics and Its Applications*. McGraw Hill. (Mathematical Logic, Graph Theory, Relations).</li>
+                <li>Cormen, T. H., et al. (2022). *Introduction to Algorithms*. MIT Press. (Sorting, Complexity Analysis).</li>
+                <li>Jaccard, P. (1901). *Distribution de la flore alpine...*. (Foundation of the Jaccard Index).</li>
+                <li>Research papers on Hedonic Pricing Models and k-Nearest Neighbors in Real Estate Valuation.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#161b22] border-t border-[#30363d] mt-10">
+        <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            Home Oracle – A Real Estate Chatbot Powered by Discrete Mathematics | Project by [Your Name]
+        </div>
+    </footer>
+
+    <script>
+        // --- Interactive K-of-N Logic ---
+        function updateKofN() {
+            const kValue = parseInt(document.getElementById('k-value').value);
+            document.getElementById('k-display').textContent = kValue;
+            const truePredicates = 3; // Example: House met 3 of 5 criteria
+            const totalPredicates = 5;
+            const resultElement = document.getElementById('logic-result');
+
+            document.getElementById('logic-result').innerHTML = `Total Match Count: ${truePredicates} out of ${totalPredicates}. Result: The house is <span id="k-status" class="font-bold">${truePredicates >= kValue ? 'INCLUDED' : 'EXCLUDED'}</span>.`;
+            
+            if (truePredicates >= kValue) {
+                resultElement.className = 'mt-4 p-3 rounded-lg text-center font-bold text-lg bg-[#00E676] text-gray-900';
+            } else {
+                resultElement.className = 'mt-4 p-3 rounded-lg text-center font-bold text-lg bg-red-600 text-red-50';
+            }
+        }
+
+        // --- Interactive Similarity Calculator (Stage 3) ---
+        const CRITERIA = {
+            Area: 'A',
+            BHK: 3,
+            PropertyType: 'Duplex',
+            Furnishing: 'Semi',
+            PremiumFacilities: ['Gym', 'Pool']
+        };
+
+        const HOUSES = [
+            { name: 'H1 (Price 70L)', Area: 'A', BHK: 3, Type: 'Duplex', Furnishing: 'Semi', Facilities: ['Gym', 'Pool', 'WiFi'], Price: 70 },
+            { name: 'H2 (Price 68L)', Area: 'A', BHK: 3, Type: 'Flat', Furnishing: 'Furnished', Facilities: ['Gym', 'Parking'], Price: 68 },
+            { name: 'H3 (Price 95L)', Area: 'B', BHK: 4, Type: 'Duplex', Furnishing: 'Semi', Facilities: ['Pool', 'Garden'], Price: 95 },
+            { name: 'H4 (Price 60L)', Area: 'A', BHK: 2, Type: 'Duplex', Furnishing: 'Unfurnished', Facilities: ['Gym', 'Pool'], Price: 60 },
+        ];
+
+        // Alpha weights sum to 1.0
+        const ALPHAS = {
+            area: 0.40,
+            bhk: 0.20,
+            type: 0.15,
+            furn: 0.15,
+            fac: 0.10,
+        };
+
+        const MAX_BHK_DIFF = 3;
+        const FURNISHING_ORDER = { 'Unfurnished': 1, 'Semi': 2, 'Furnished': 3 };
+
+        function jaccard(a, b) {
+            const setA = new Set(a);
+            const setB = new Set(b);
+            if (!setA.size && !setB.size) return 0.0;
+            const intersection = new Set([...setA].filter(x => setB.has(x)));
+            const union = new Set([...setA, ...setB]);
+            return intersection.size / union.size;
+        }
+
+        function getFurnishingLevel(f) {
+            return FURNISHING_ORDER[f] || 0;
+        }
+
+        function furnishingSimilarity(h_furn, c_furn) {
+            const h_level = getFurnishingLevel(h_furn);
+            const c_level = getFurnishingLevel(c_furn);
+            const diff = Math.abs(h_level - c_level);
+            
+            if (diff === 0) return 1.0;
+            if (diff === 1) return 0.5;
+            return 0.0;
+        }
+
+        function similarityToCriteria(h) {
+            // Area Match (I_area)
+            const area_match = h.Area === CRITERIA.Area ? 1 : 0;
+            const area_contrib = ALPHAS.area * area_match;
+
+            // BHK Similarity (s_bhk)
+            const bhk_diff = Math.abs(h.BHK - CRITERIA.BHK);
+            const s_bhk = Math.max(0, 1 - bhk_diff / MAX_BHK_DIFF);
+            const bhk_contrib = ALPHAS.bhk * s_bhk;
+
+            // Type Match (I_type)
+            const type_match = h.Type === CRITERIA.PropertyType ? 1 : 0;
+            const type_contrib = ALPHAS.type * type_match;
+
+            // Furnishing Similarity (s_furn)
+            const s_furn = furnishingSimilarity(h.Furnishing, CRITERIA.Furnishing);
+            const furn_contrib = ALPHAS.furn * s_furn;
+
+            // Facilities Jaccard
+            const fac_sim = jaccard(h.Facilities, CRITERIA.PremiumFacilities);
+            const fac_contrib = ALPHAS.fac * fac_sim;
+
+            const total_weight = area_contrib + bhk_contrib + type_contrib + furn_contrib + fac_contrib;
+
+            return {
+                area: area_contrib.toFixed(3),
+                bhk: bhk_contrib.toFixed(3),
+                type: type_contrib.toFixed(3),
+                furn: furn_contrib.toFixed(3),
+                fac: fac_contrib.toFixed(3),
+                total: total_weight.toFixed(4)
+            };
+        }
+
+        function calculateSimilarity() {
+            let html = `
+                <table class="truth-table w-full text-sm text-left text-gray-400">
+                    <thead class="text-xs uppercase bg-gray-700">
+                        <tr>
+                            <th scope="col" class="px-3 py-2">House</th>
+                            <th scope="col" class="px-3 py-2">Area (0.40)</th>
+                            <th scope="col" class="px-3 py-2">BHK (0.20)</th>
+                            <th scope="col" class="px-3 py-2">Type (0.15)</th>
+                            <th scope="col" class="px-3 py-2">Furn. (0.15)</th>
+                            <th scope="col" class="px-3 py-2">Fac. (0.10)</th>
+                            <th scope="col" class="px-3 py-2 text-[#00E676]">Total $w(h,U)$</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            HOUSES.forEach(h => {
+                const results = similarityToCriteria(h);
+                html += `
+                    <tr class="bg-gray-800/50">
+                        <th class="px-3 py-2 font-medium text-white">${h.name}</th>
+                        <td class="px-3 py-2">${results.area}</td>
+                        <td class="px-3 py-2">${results.bhk}</td>
+                        <td class="px-3 py-2">${results.type}</td>
+                        <td class="px-3 py-2">${results.furn}</td>
+                        <td class="px-3 py-2">${results.fac}</td>
+                        <td class="px-3 py-2 font-bold text-[#00E676]">${results.total}</td>
+                    </tr>
+                `;
+            });
+
+            html += `</tbody></table>`;
+            document.getElementById('similarity-results-container').innerHTML = html;
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // --- Initialization ---
+        window.onload = () => {
+            // Note: updateKofN is called here, requiring the k-of-n elements to be in the HTML.
+            updateKofN(); 
+            calculateSimilarity();
+            
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        };
+    </script>
+</body>
+</html>
